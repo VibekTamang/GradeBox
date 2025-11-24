@@ -1,0 +1,8 @@
+include:
+  - template: Security/SAST.gitlab-ci.yml
+
+analyzer_settings:
+  bundler_audit:
+    enabled: true
+  brakeman:
+    enabled: false
