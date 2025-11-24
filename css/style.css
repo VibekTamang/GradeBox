@@ -1,0 +1,140 @@
+/* css/style.css - UPDATE/ADD THESE STYLES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  color: #eee;
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  max-width: 600px;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+h2 {
+  font-weight: 300;
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+}
+
+h3 {
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: #111;
+  padding: 30px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  margin-bottom: 20px;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  background: #222;
+  border: 1px solid #444;
+  color: #eee;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #666;
+  background: #2a2a2a;
+}
+
+button {
+  background: #1a1a1a;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+button:hover {
+  background: #333;
+  border-color: #666;
+}
+
+.logout-btn {
+  width: auto;
+  padding: 10px 20px;
+  margin: 0;
+}
+
+small {
+  display: block;
+  color: #888;
+  margin: 15px 0 10px;
+  font-size: 0.85rem;
+}
+
+.link-text {
+  text-align: center;
+  margin-top: 20px;
+  color: #aaa;
+}
+
+.link-text a {
+  color: #4a9eff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.link-text a:hover {
+  color: #6bb0ff;
+}
+
+#marks-container,
+#recheck-notifications {
+  background: #0a0a0a;
+  padding: 20px;
+  border-radius: 4px;
+  min-height: 80px;
+}
+
+#marks-container p,
+#recheck-notifications p {
+  margin: 10px 0;
+  padding: 10px;
+  background: #1a1a1a;
+  border-radius: 4px;
+}
+
+#notifications {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #1a1a1a;
+  padding: 15px 20px;
+  border-radius: 4px;
+  border: 1px solid #444;
+  display: none;
+  max-width: 300px;
+  z-index: 1000;
+}

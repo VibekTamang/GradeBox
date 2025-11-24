@@ -1,0 +1,63 @@
+<!-- admin-dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+<div class="admin-container">
+  <div class="header">
+    <h2>Admin Dashboard</h2>
+    <button id="logout-btn" class="logout-btn">Logout</button>
+  </div>
+  
+  <div class="card">
+    <h3>System Statistics</h3>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h2 id="student-count">0</h2>
+        <p>Total Students</p>
+      </div>
+      <div class="stat-card">
+        <h2 id="teacher-count">0</h2>
+        <p>Total Teachers</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Student Management</h3>
+    <input type="text" id="search-student" placeholder="Search by Student ID or Name" />
+    <div id="student-list" class="user-list"></div>
+  </div>
+
+  <div class="card">
+    <h3>Teacher Management</h3>
+    <input type="text" id="search-teacher" placeholder="Search by Email or Name" />
+    <div id="teacher-list" class="user-list"></div>
+  </div>
+
+  <!-- Edit User Modal -->
+  <div id="edit-modal" class="modal">
+    <div class="modal-content">
+      <h3>Edit User</h3>
+      <input type="text" id="edit-name" placeholder="Full Name" />
+      <input type="text" id="edit-email" placeholder="Email" readonly />
+      <input type="text" id="edit-password" placeholder="Password" />
+      <small class="hint">Leave password blank to keep current</small>
+      <div class="button-group">
+        <button id="save-edit-btn">Save Changes</button>
+        <button id="cancel-edit-btn" class="secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="notifications"></div>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!-- index.html - COMPLETE LANDING PAGE -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GradeBox - Modern Student Grade Management System</title>
+<link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">📊</span>
+        <span class="logo-text">GradeBox</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#about">About</a>
+        <a href="login.html" class="btn-login">Login</a>
+        <a href="register.html" class="btn-signup">Get Started</a>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section - Asymmetric -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">✨ Modern Grade Management</div>
+        <h1 class="hero-title">
+          Transform Your
+          <span class="gradient-text">Academic Journey</span>
+          With Smart Grading
+        </h1>
+        <p class="hero-subtitle">
+          GradeBox revolutionizes how students track their progress and teachers manage assessments. 
+          Experience seamless grade management with real-time updates and instant notifications.
+        </p>
+        <div class="hero-cta">
+          <a href="register.html" class="btn-primary">
+            <span>Start Free Today</span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#how-it-works" class="btn-secondary">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2"/>
+              <path d="M10 6V10L13 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Watch Demo</span>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Free Forever</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">Real-time</span>
+            <span class="stat-label">Grade Updates</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">Secure</span>
+            <span class="stat-label">Data Protection</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-card card-1">
+          <div class="card-header">
+            <div class="avatar">👨‍🎓</div>
+            <div>
+              <div class="card-title">Student Dashboard</div>
+              <div class="card-subtitle">Real-time Grade Tracking</div>
+            </div>
+          </div>
+          <div class="grade-display">
+            <div class="grade-item">
+              <span>Big Data Analytics</span>
+              <span class="grade excellent">92%</span>
+            </div>
+            <div class="grade-item">
+              <span>Machine Learning</span>
+              <span class="grade good">85%</span>
+            </div>
+            <div class="grade-item">
+              <span>Web Development</span>
+              <span class="grade excellent">95%</span>
+            </div>
+          </div>
+        </div>
+        <div class="visual-card card-2">
+          <div class="notification-badge">🔔 New Grade Posted</div>
+          <div class="notification-text">Your CA2 marks for Database Systems are now available</div>
+        </div>
+        <div class="visual-card card-3">
+          <div class="chart-container">
+            <svg viewBox="0 0 200 120" class="grade-chart">
+              <polyline points="10,100 50,70 90,50 130,60 170,30" stroke="#4a9eff" stroke-width="3" fill="none"/>
+              <circle cx="10" cy="100" r="4" fill="#4a9eff"/>
+              <circle cx="50" cy="70" r="4" fill="#4a9eff"/>
+              <circle cx="90" cy="50" r="4" fill="#4a9eff"/>
+              <circle cx="130" cy="60" r="4" fill="#4a9eff"/>
+              <circle cx="170" cy="30" r="4" fill="#4a9eff"/>
+            </svg>
+            <div class="chart-label">Performance Trend ↗</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section - Asymmetric Grid -->
+  <section class="features" id="features">
+    <div class="section-header">
+      <span class="section-badge">Why Choose GradeBox</span>
+      <h2 class="section-title">Powerful Features for Modern Education</h2>
+      <p class="section-subtitle">Everything you need to manage grades efficiently and transparently</p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card large">
+        <div class="feature-icon">📊</div>
+        <h3>Comprehensive CA Management</h3>
+        <p>Configure CA1-CA4 components with custom weightage, multiple assessment types, and automatic grade calculation. Perfect for modern continuous assessment systems.</p>
+        <ul class="feature-list">
+          <li>✓ Flexible CA configuration</li>
+          <li>✓ Multiple assessment types</li>
+          <li>✓ Automatic calculations</li>
+          <li>✓ Weighted grade system</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Real-time Updates</h3>
+        <p>Students receive instant notifications when grades are posted. No more waiting or checking repeatedly.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Secure & Private</h3>
+        <p>Enterprise-grade security ensures your academic data stays protected and confidential.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📧</div>
+        <h3>Email Notifications</h3>
+        <p>Automatic email alerts when all CA marks are finalized. Stay informed without manual checking.</p>
+      </div>
+
+      <div class="feature-card large">
+        <div class="feature-icon">🔄</div>
+        <h3>Recheck Request System</h3>
+        <p>Students can submit recheck requests with proof files. Teachers can review, reply, and manage all requests efficiently in one place.</p>
+        <ul class="feature-list">
+          <li>✓ Upload proof documents</li>
+          <li>✓ Teacher feedback system</li>
+          <li>✓ Track request status</li>
+          <li>✓ Two-way communication</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3>Class Management</h3>
+        <p>Organize students by year, specialization, and section. Streamline grade entry and management.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Mobile Responsive</h3>
+        <p>Access your grades anywhere, anytime. Fully optimized for desktop, tablet, and mobile devices.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Performance Analytics</h3>
+        <p>Detailed breakdown of CA components, assessment scores, and grade contributions for complete transparency.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-header">
+      <span class="section-badge">Simple Process</span>
+      <h2 class="section-title">How GradeBox Works</h2>
+    </div>
+
+    <div class="steps-container">
+      <div class="step">
+        <div class="step-number">01</div>
+        <div class="step-content">
+          <h3>Register Your Account</h3>
+          <p>Students and teachers can create accounts with institutional email verification for security.</p>
+        </div>
+        <div class="step-visual">
+          <div class="visual-icon">📝</div>
+        </div>
+      </div>
+
+      <div class="step reverse">
+        <div class="step-number">02</div>
+        <div class="step-content">
+          <h3>Setup Your Profile</h3>
+          <p>Teachers configure modules with CA components. Students join classes and enroll in modules.</p>
+        </div>
+        <div class="step-visual">
+          <div class="visual-icon">⚙️</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">03</div>
+        <div class="step-content">
+          <h3>Manage Grades Seamlessly</h3>
+          <p>Teachers enter marks with automatic calculations. Students view detailed breakdowns instantly.</p>
+        </div>
+        <div class="step-visual">
+          <div class="visual-icon">✅</div>
+        </div>
+      </div>
+
+      <div class="step reverse">
+        <div class="step-number">04</div>
+        <div class="step-content">
+          <h3>Stay Updated</h3>
+          <p>Receive email notifications when grades are finalized. Submit recheck requests when needed.</p>
+        </div>
+        <div class="step-visual">
+          <div class="visual-icon">📬</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="about-container">
+      <div class="about-content">
+        <span class="section-badge">About GradeBox</span>
+        <h2>Built for Modern Education</h2>
+        <p>GradeBox is a comprehensive grade management system designed specifically for colleges and universities following the Continuous Assessment (CA) model.</p>
+        <p>We understand the challenges of managing multiple CA components, calculating weighted grades, and maintaining transparency. That's why we built GradeBox - to simplify grade management for both teachers and students.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="feature-number">100%</div>
+            <div class="feature-text">Free to Use</div>
+          </div>
+          <div class="about-feature">
+            <div class="feature-number">24/7</div>
+            <div class="feature-text">Access Anytime</div>
+          </div>
+          <div class="about-feature">
+            <div class="feature-number">∞</div>
+            <div class="feature-text">Unlimited Users</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-card">
+          <div class="about-stat">
+            <span class="stat-icon">🎯</span>
+            <div>
+              <div class="stat-title">Mission</div>
+              <div class="stat-desc">Simplify academic grade management</div>
+            </div>
+          </div>
+          <div class="about-stat">
+            <span class="stat-icon">💡</span>
+            <div>
+              <div class="stat-title">Vision</div>
+              <div class="stat-desc">Transform education through technology</div>
+            </div>
+          </div>
+          <div class="about-stat">
+            <span class="stat-icon">❤️</span>
+            <div>
+              <div class="stat-title">Values</div>
+              <div class="stat-desc">Transparency, efficiency, accessibility</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="cta-container">
+      <div class="cta-content">
+        <h2>Ready to Transform Your Grade Management?</h2>
+        <p>Join students and teachers who are already using GradeBox to streamline their academic experience.</p>
+        <div class="cta-buttons">
+          <a href="register.html" class="btn-primary large">Get Started Free</a>
+          <a href="login.html" class="btn-secondary large">Login to Account</a>
+        </div>
+      </div>
+      <div class="cta-visual">
+        <div class="cta-badge">✨ No Credit Card Required</div>
+        <div class="cta-badge">🚀 Setup in Minutes</div>
+        <div class="cta-badge">💯 100% Free Forever</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon">📊</span>
+          <span class="logo-text">GradeBox</span>
+        </div>
+        <p>Modern grade management for modern education.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="register.html">Get Started</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#privacy">Privacy Policy</a>
+          <a href="#terms">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 GradeBox. All rights reserved.</p>
+      <p>Made with ❤️ for better education</p>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>

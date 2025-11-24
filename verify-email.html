@@ -1,0 +1,29 @@
+<!-- verify-email.html - Add EmailJS SDK -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Verify Email - Secure Edu Portal</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="container">
+  <h2>Email Verification</h2>
+  <div class="card">
+    <h3>Enter Verification Code</h3>
+    <p style="color:#aaa;">Check your email for the 6-digit verification code</p>
+    <input type="text" id="verification-code" placeholder="Enter 6-digit code" maxlength="6" />
+    <button id="verify-btn">Verify & Create Account</button>
+    <button id="resend-btn" style="background:#0a0a0a;">Resend Code</button>
+    <p class="link-text"><a href="login.html">Back to Login</a></p>
+  </div>
+</div>
+<div id="notifications"></div>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="config/emailjs-config.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

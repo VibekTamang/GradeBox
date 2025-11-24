@@ -1,0 +1,289 @@
+<!-- teacher-dashboard.html - COMPLETE -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Teacher Dashboard</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/teacher.css" />
+</head>
+<body>
+<div class="teacher-container">
+  <!-- Fixed Header -->
+  <div class="dashboard-header">
+    <div>
+      <h2>Teacher Dashboard</h2>
+      <p class="welcome-text">Welcome, <span id="teacher-name"></span></p>
+    </div>
+    <button id="logout-btn" class="logout-btn">Logout</button>
+  </div>
+
+  <!-- Fixed Navigation Tabs -->
+  <div class="tabs-container">
+    <button class="tab-btn active" data-tab="overview">Overview</button>
+    <button class="tab-btn" data-tab="classes">Class Management</button>
+    <button class="tab-btn" data-tab="modules">Module Setup</button>
+    <button class="tab-btn" data-tab="marks">Manage Marks</button>
+    <button class="tab-btn" data-tab="requests">Recheck Requests</button>
+  </div>
+
+  <!-- Scrollable Tab Content -->
+  <div class="tab-content-container">
+    
+    <!-- OVERVIEW TAB -->
+    <div class="tab-content active" id="overview-tab">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-info">
+            <h3 id="modules-count">0</h3>
+            <p>Modules</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-info">
+            <h3 id="classes-count">0</h3>
+            <p>Classes</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎓</div>
+          <div class="stat-info">
+            <h3 id="students-count">0</h3>
+            <p>Total Students</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔔</div>
+          <div class="stat-info">
+            <h3 id="requests-count">0</h3>
+            <p>Pending Requests</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Quick Actions</h3>
+        <div class="quick-actions">
+          <button onclick="switchTab('classes')" class="action-btn">
+            <span>➕</span> Create New Class
+          </button>
+          <button onclick="switchTab('modules')" class="action-btn">
+            <span>⚙️</span> Setup Module
+          </button>
+          <button onclick="switchTab('marks')" class="action-btn">
+            <span>📝</span> Upload Marks
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Recent Activity</h3>
+        <div id="recent-activity"></div>
+      </div>
+    </div>
+
+    <!-- CLASS MANAGEMENT TAB -->
+    <div class="tab-content" id="classes-tab">
+      <div class="card">
+        <h3>Create New Class</h3>
+        <div class="form-grid">
+          <select id="class-year">
+            <option value="">Select Year</option>
+            <option value="1">Year 1</option>
+            <option value="2">Year 2</option>
+            <option value="3">Year 3</option>
+            <option value="4">Year 4</option>
+          </select>
+          <select id="class-specialization">
+            <option value="">Select Specialization</option>
+            <option value="AI">AI</option>
+            <option value="Fullstack">Fullstack</option>
+            <option value="Blockchain">Blockchain</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+          </select>
+          <input type="text" id="class-section" placeholder="Section (e.g., A)" maxlength="2" />
+        </div>
+        <button id="create-class-btn" class="primary-btn">Create Class</button>
+      </div>
+
+      <div class="card">
+        <h3>Manage Existing Classes</h3>
+        <select id="class-selector">
+          <option value="">Select a class to manage</option>
+        </select>
+        
+        <div id="class-details" style="display:none;">
+          <div class="class-header">
+            <h4 id="class-display-name"></h4>
+            <span id="class-student-count" class="badge">0 students</span>
+          </div>
+          
+          <div class="add-student-section">
+            <input type="text" id="add-student-id" placeholder="Enter Student ID" />
+            <button id="add-student-btn" class="primary-btn">Add Student</button>
+          </div>
+          
+          <div id="class-students-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE SETUP TAB -->
+    <div class="tab-content" id="modules-tab">
+      <div class="card">
+        <h3>Create New Module</h3>
+        <input type="text" id="module-name" placeholder="Module Name (e.g., Big Data Analytics)" />
+        <select id="module-class">
+          <option value="">Assign to Class (Optional)</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <h3>Configure Assessment Components (CA)</h3>
+        <p class="info-text">Set up CA1-CA4 with types, counts, and weightage. Total must equal 100%.</p>
+        
+        <div class="ca-grid">
+          <!-- CA1 -->
+          <div class="ca-card">
+            <div class="ca-header">
+              <h4>CA1</h4>
+              <span class="ca-weight" id="ca1-weight-display">0%</span>
+            </div>
+            <select id="ca1-type">
+              <option value="">Assessment Type</option>
+              <option value="Quiz">Quiz</option>
+              <option value="Written Test">Written Test</option>
+              <option value="Practical Test">Practical Test</option>
+              <option value="Viva">Viva</option>
+              <option value="Assignment">Assignment</option>
+            </select>
+            <input type="number" id="ca1-count" placeholder="Number of assessments" min="1" max="10" />
+            <input type="number" id="ca1-marks" placeholder="Marks each" min="1" />
+            <input type="number" id="ca1-percentage" placeholder="Weight %" min="0" max="100" />
+            <p class="calc-info">Total: <span id="ca1-total">0</span> marks</p>
+          </div>
+
+          <!-- CA2 -->
+          <div class="ca-card">
+            <div class="ca-header">
+              <h4>CA2</h4>
+              <span class="ca-weight" id="ca2-weight-display">0%</span>
+            </div>
+            <select id="ca2-type">
+              <option value="">Assessment Type</option>
+              <option value="Quiz">Quiz</option>
+              <option value="Written Test">Written Test</option>
+              <option value="Practical Test">Practical Test</option>
+              <option value="Viva">Viva</option>
+              <option value="Assignment">Assignment</option>
+            </select>
+            <input type="number" id="ca2-count" placeholder="Number of assessments" min="1" max="10" />
+            <input type="number" id="ca2-marks" placeholder="Marks each" min="1" />
+            <input type="number" id="ca2-percentage" placeholder="Weight %" min="0" max="100" />
+            <p class="calc-info">Total: <span id="ca2-total">0</span> marks</p>
+          </div>
+
+          <!-- CA3 -->
+          <div class="ca-card">
+            <div class="ca-header">
+              <h4>CA3</h4>
+              <span class="ca-weight" id="ca3-weight-display">0%</span>
+            </div>
+            <select id="ca3-type">
+              <option value="">Assessment Type</option>
+              <option value="Quiz">Quiz</option>
+              <option value="Written Test">Written Test</option>
+              <option value="Practical Test">Practical Test</option>
+              <option value="Viva">Viva</option>
+              <option value="Assignment">Assignment</option>
+              <option value="Project">Project</option>
+            </select>
+            <input type="number" id="ca3-count" placeholder="Number of assessments" min="1" max="10" />
+            <input type="number" id="ca3-marks" placeholder="Marks each" min="1" />
+            <input type="number" id="ca3-percentage" placeholder="Weight %" min="0" max="100" />
+            <p class="calc-info">Total: <span id="ca3-total">0</span> marks</p>
+          </div>
+
+          <!-- CA4 -->
+          <div class="ca-card">
+            <div class="ca-header">
+              <h4>CA4</h4>
+              <span class="ca-weight" id="ca4-weight-display">0%</span>
+            </div>
+            <select id="ca4-type">
+              <option value="">Assessment Type</option>
+              <option value="Quiz">Quiz</option>
+              <option value="Written Test">Written Test</option>
+              <option value="Practical Test">Practical Test</option>
+              <option value="Viva">Viva</option>
+              <option value="Assignment">Assignment</option>
+              <option value="Project">Project</option>
+            </select>
+            <input type="number" id="ca4-count" placeholder="Number of assessments" min="1" max="10" />
+            <input type="number" id="ca4-marks" placeholder="Marks each" min="1" />
+            <input type="number" id="ca4-percentage" placeholder="Weight %" min="0" max="100" />
+            <p class="calc-info">Total: <span id="ca4-total">0</span> marks</p>
+          </div>
+        </div>
+
+        <div class="total-percentage-display">
+          <span>Total Weightage:</span>
+          <span id="total-percentage" class="percentage-value">0%</span>
+        </div>
+        
+        <button id="save-module-btn" class="primary-btn large">Save Module Configuration</button>
+      </div>
+    </div>
+
+    <!-- MANAGE MARKS TAB -->
+    <div class="tab-content" id="marks-tab">
+      <div class="card">
+        <h3>Select Module</h3>
+        <select id="select-module">
+          <option value="">Choose a module</option>
+        </select>
+        <select id="select-class-marks" style="display:none;">
+          <option value="">All Students</option>
+        </select>
+      </div>
+
+      <div id="students-marks-table"></div>
+    </div>
+
+    <!-- RECHECK REQUESTS TAB -->
+    <div class="tab-content" id="requests-tab">
+      <div class="card">
+        <h3>Student Recheck Requests</h3>
+        <div id="recheck-notifications"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Marks Entry Modal -->
+<div id="marks-modal" class="modal">
+  <div class="modal-content modal-large">
+    <div class="modal-header">
+      <h3>Enter Marks: <span id="modal-student-name"></span></h3>
+      <button onclick="closeMarksModal()" class="close-btn">×</button>
+    </div>
+    <div id="modal-marks-inputs" class="modal-body"></div>
+    <div class="modal-footer">
+      <div class="final-grade-display">
+        <span>Final Grade:</span>
+        <span id="modal-final-grade">0%</span>
+      </div>
+      <button id="save-marks-btn" class="primary-btn large">Save Marks</button>
+    </div>
+  </div>
+</div>
+
+<div id="notifications"></div>
+<script src="js/teacher.js"></script>
+</body>
+</html>

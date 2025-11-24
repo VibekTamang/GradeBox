@@ -1,0 +1,103 @@
+<!-- student-dashboard.html - PROFESSIONAL TABBED INTERFACE -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/student.css" />
+</head>
+<body>
+<div class="student-container">
+  <!-- Fixed Header -->
+  <div class="dashboard-header">
+    <div>
+      <h2>Student Dashboard</h2>
+      <p class="welcome-text">Welcome, <span id="student-name"></span> (<span id="student-id"></span>)</p>
+    </div>
+    <button id="logout-btn" class="logout-btn">Logout</button>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="tabs-container">
+    <button class="tab-btn active" data-tab="overview">Overview</button>
+    <button class="tab-btn" data-tab="marks">My Marks</button>
+    <button class="tab-btn" data-tab="recheck">Recheck Requests</button>
+  </div>
+
+  <!-- Tab Content -->
+  <div class="tab-content-container">
+    
+    <!-- OVERVIEW TAB -->
+    <div class="tab-content active" id="overview-tab">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-info">
+            <h3 id="modules-count">0</h3>
+            <p>Enrolled Modules</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-info">
+            <h3 id="average-grade">0%</h3>
+            <p>Average Grade</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔔</div>
+          <div class="stat-info">
+            <h3 id="recheck-count">0</h3>
+            <p>Pending Requests</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Quick Summary</h3>
+        <div id="quick-summary"></div>
+      </div>
+    </div>
+
+    <!-- MY MARKS TAB -->
+    <div class="tab-content" id="marks-tab">
+      <div class="card">
+        <h3>Module Grades</h3>
+        <div id="marks-container"></div>
+      </div>
+    </div>
+
+    <!-- RECHECK REQUESTS TAB -->
+    <div class="tab-content" id="recheck-tab">
+      <div class="card">
+        <h3>Submit Recheck Request</h3>
+        <select id="module-select">
+          <option value="">Select Module</option>
+        </select>
+        <textarea id="recheck-reason" placeholder="Reason for recheck request (optional)" rows="3"></textarea>
+        <div class="file-upload-section">
+          <label for="proof-file" class="file-label">
+            <span class="file-icon">📎</span>
+            <span id="file-name">Upload Proof (Image/PDF, max 10MB)</span>
+          </label>
+          <input type="file" id="proof-file" accept="image/*,.pdf" style="display:none;" />
+        </div>
+        <div id="file-preview" style="display:none;"></div>
+        <button id="submit-recheck" class="primary-btn large">Submit Request</button>
+      </div>
+
+      <div class="card">
+        <h3>My Recheck Requests</h3>
+        <div id="my-requests"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="notifications"></div>
+<script src="js/student.js"></script>
+</body>
+</html>

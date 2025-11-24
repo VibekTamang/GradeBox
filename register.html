@@ -1,0 +1,41 @@
+<!-- register.html - Add EmailJS SDK -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Register - Secure Edu Portal</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="container">
+  <h2>Create New Account</h2>
+  <div class="card">
+    <h3>Register</h3>
+    <select id="register-role">
+      <option value="student">Student</option>
+      <option value="teacher">Teacher</option>
+    </select>
+    <div id="student-fields">
+      <input type="text" id="student-id" placeholder="Student ID" maxlength="8" />
+      <!-- <small style="color:#888;">Format: 12 + Year(22) + Number(0099)</small> -->
+      <input type="text" id="student-email" placeholder="Email will be: [email protected]" readonly />
+    </div>
+    <div id="teacher-fields" style="display:none;">
+      <input type="email" id="teacher-email" placeholder="Teacher Email (@rub.edu.bt)" />
+    </div>
+    <input type="text" id="register-name" placeholder="Full Name" />
+    <input type="password" id="register-password" placeholder="Password (min 8 characters)" />
+    <input type="password" id="confirm-password" placeholder="Confirm Password" />
+    <button id="register-btn">Send Verification Email</button>
+    <p class="link-text">Already have an account? <a href="login.html">Login here</a></p>
+  </div>
+</div>
+<div id="notifications"></div>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="config/emailjs-config.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
